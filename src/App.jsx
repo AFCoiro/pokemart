@@ -11,10 +11,14 @@ import { AdminLayout } from './layouts/AdminLayout';
 import { Login } from './components/Login/Login';
 import { ProtectedRoute } from './components/ProtectedRoute/ProtectedRoute';
 import { Dashboard } from './components/adminComponents/Dashboard/Dashboard';
+import { useEffect } from 'react';
+import { importFromApi } from './services/importService';
 
 
 function App() {
-
+useEffect (() => {
+  importFromApi().then((f) => console.log("Fallidos:", f));
+}, []);
   return (
     <>
       <Routes>

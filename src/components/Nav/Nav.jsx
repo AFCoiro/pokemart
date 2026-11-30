@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { ShoppingBag } from 'pixelarticons/react'
 import { useCart } from "../../context/CartContext";
 import { useAuth } from "../../context/AuthContext";
+import { CATEGORIES } from "../../data/categories";
 /*import { ShoppingCart,ShoppingBag } from 'pixelarticons/react'*/
 
 
@@ -26,17 +27,13 @@ export const Nav = ()=>{
                     </ul>
                 ) :(
                     <ul className="nav-list">
+                         {Object.entries(CATEGORIES ).map(([key, value]) => (
+                            <li key={key}>
+                                <Link to={`/category/${key}`} className="nav-list_link">{value}</Link>
+                            </li>
+                        ))} 
                         <li>
-                            <Link to={"/"} className="nav-list_link">Home</Link>
-                        </li>
-                        <li>
-                            <Link to={"/products"} className="nav-list_link">Productos</Link>
-                        </li>
-                        <li>
-                            <Link to={"/category/batalla"}>Batalla</Link>
-                        </li>
-                        <li>
-                            <Link to={"/cart"} className="nav-list_link">
+                            <Link to={"/cart"} className="nav-list_link" aria-label="Carrito de compras">
                                 <ShoppingBag/>
                                 {totalItems > 0 && <span className="cart-num">{totalItems}</span>}
                             </Link>

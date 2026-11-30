@@ -1,6 +1,6 @@
 import "./Item.css";
 
-export const Item = ({name,category,image,cost,effect,children})=>{
+export const Item = ({name,category,image,cost,children})=>{
     return(
         <article  className="item">
 
