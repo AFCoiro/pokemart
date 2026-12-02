@@ -1,13 +1,24 @@
-import { Link, useParams } from "react-router-dom"
+import { Link } from 'react-router-dom';
 import './ProductSuccess.css'
+import { ModalBox } from '../ModalBox/ModalBox';
 
-export const ProductSuccess = ()=>{
-    const { id, name } = useParams();
+export const ProductSuccess = ({product, onClose})=>{
+    if(!product) return null;
 
-    return(<section>
-        <h2>Producto {name} se cargó de forma exitosa con el id:{id}.</h2>
+    return(
+    <ModalBox 
+        show={true} 
+        onHide={onClose} 
+        size="md"
+        title="Carga de producto exitosa"
+        footer={<>
+        <button type="button" onClick={onClose}>Seguir Agregando</button>
+        <button type="button" onClick={onClose}><Link to="/admin">Volver al panel</Link></button>
+        </>}
+        >
+        <h2>{product.name} se cargó correctamente con el id:{product.id}.</h2>
 
-        <Link to='/admin'>Cargar otro producto</Link>
-
-    </section>)
+        
+    </ModalBox>
+    )
 }

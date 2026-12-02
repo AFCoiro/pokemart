@@ -1,11 +1,11 @@
-import { Route, Routes } from 'react-router-dom'
 import './App.css'
+import { Route, Routes } from 'react-router-dom'
 import { ItemListContainer } from './components/ItemListContainer/ItemListContainer';
 import { ItemDetailContainer } from './components/ItemDetailContainer/ItemDetailContainer';
 import { Home } from './pages/Home';
 import { CartView } from './components/Cart/CartView';
 import { ProductFormContainer } from './components/adminComponents/ProductForm/ProductFormContainer';
-import { ProductSuccess } from './components/adminComponents/ProductSuccess';
+// import { ProductSuccess } from './components/adminComponents/ProductSuccess';
 import { PublicLayout } from './layouts/PublicLayout';
 import { AdminLayout } from './layouts/AdminLayout';
 import { Login } from './components/Login/Login';
@@ -41,10 +41,11 @@ useEffect (() => {
               <AdminLayout/>
             </ProtectedRoute>
             }>
-            <Route index element={<><h1>ADMIN</h1> <ProductFormContainer/></>}/>
-            <Route path="dashboard" element={ <Dashboard/>}/>
-            <Route path="products/new" element={<><h1>ADMIN</h1> <ProductFormContainer/></>}/>
-            <Route path="products/success/:id/:name" element={<><h1>NEW PRODUCT</h1> <ProductSuccess/></>}/>
+
+            <Route index  element={ <Dashboard/>}/>
+            <Route path="new" element={<ProductFormContainer/>}/>
+            {/* <Route path="products/new" element={<><h1>ADMIN</h1> <ProductFormContainer/></>}/> */}
+            {/* <Route path="products/success/:id/:name" element={<><h1>NEW PRODUCT</h1> <ProductSuccess/></>}/> */}
             
         </Route>
 

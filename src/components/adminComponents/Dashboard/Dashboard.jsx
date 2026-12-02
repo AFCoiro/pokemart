@@ -1,4 +1,5 @@
 import { useNavigate } from "react-router-dom";
+import { EditListContainer } from "../EditListContainer/EditListContainer";
 
 export const Dashboard = () => {
     const navigate = useNavigate();
@@ -9,10 +10,11 @@ export const Dashboard = () => {
 
             <button
                 className="admin__create-button"
-                onClick={() => navigate("/admin/products/create")}
+                onClick={() => navigate("/admin/new")}
             >
                 Crear nuevo producto
             </button>
+            <EditListContainer />
         </main>
     );
 };

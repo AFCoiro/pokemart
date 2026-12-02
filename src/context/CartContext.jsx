@@ -1,5 +1,7 @@
 import { useContext,createContext, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { ModalBox } from "../components/ModalBox/ModalBox";
+import { Button } from "react-bootstrap";
 
 const CartContext = createContext();
 
@@ -21,6 +23,7 @@ export const useCart = ()=>{
 export const CartProvider = ({children})=>{
     const navigate = useNavigate();
     const [cart,setCart] = useState([]);
+    const [showModal, setShowModal] = useState(false);
 
     const isInCart=(item)=>{
         const inCart = cart.some((el)=>el.id === item.id)
@@ -28,17 +31,26 @@ export const CartProvider = ({children})=>{
     }
     const addItem = (item)=>{
         if(isInCart(item)){
-            alert('ya existe ese producto en el carrito')
+            setShowModal({
+                title:'Producto existente',
+                message:'ya existe ese producto en el carrito'
+            })
             return;
         }
         setCart([...cart,item]);
-        alert('Producto agregado al carrito')
+        setShowModal({
+            title:'Producto agregado',
+            message:'Producto agregado al carrito'
+        })
     }
 
     const removeItem = (id) =>{
         const updateCart = cart.filter((el)=> el.id != id);
         setCart(updateCart);
-        alert("Eliminaste el producto correctamente")
+        setShowModal({
+            title:'Producto eliminado',
+            message:"Eliminaste el producto correctamente"
+        })
     }
 
     const clearCart= ()=>{
@@ -59,7 +71,10 @@ export const CartProvider = ({children})=>{
     /*                                   COMPRA                                   */
     /* -------------------------------------------------------------------------- */
     const checkout = ()=>{
-        alert('Compra realizada exitosamente');
+        setShowModal({
+            title:'Compra Realizada',
+            message:'Tu compra se realizó exitosamente'
+        });
         clearCart();
         navigate('/');
     }
@@ -74,8 +89,36 @@ export const CartProvider = ({children})=>{
         checkout
     }
 
-    return <CartContext.Provider value= {values} >
-                {children}
+/* -------------------------------------------------------------------------- */
+/*                                HANDLE MODAL                                */
+/* -------------------------------------------------------------------------- */
+
+const handleCloseModal = ()=>{
+    const targetRoute = showModal?.redirectTo;
+    setShowModal(null);
+    if(targetRoute){
+        navigate(targetRoute);
+    }   
+}
+
+    return<>
+            <CartContext.Provider value= {values} >
+                        {children}
             </CartContext.Provider>
+           
+           <ModalBox
+            show={Boolean(showModal)}
+            onHide={handleCloseModal}
+            title={showModal?.title}
+            size="sm"
+            footer={
+                <Button variant="primary" onClick={handleCloseModal}>
+                    Aceptar
+                </Button>
+            }
+        >
+            <p>{showModal?.message}</p>
+        </ModalBox>
+    </> 
 
 }

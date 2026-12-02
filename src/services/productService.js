@@ -1,4 +1,4 @@
-import { addDoc, collection,doc,getDoc, getDocs, query, where } from 'firebase/firestore'
+import { addDoc, collection,doc,getDoc, getDocs, query, where, updateDoc,deleteDoc } from 'firebase/firestore'
 import { db } from '../firebase/config'
 
 const productsRef = collection(db,'products')
@@ -34,7 +34,6 @@ export const getProductById = async (id)=>{
 
         if(snapshot.exists()){
             const product = { id: snapshot.id, ...snapshot.data() }
-            console.log('Doc:',product)
             return product;
         }else{
             return null;
@@ -90,4 +89,32 @@ export const getProductById = async (id)=>{
         throw error;
     }
 
+ }
+
+ /* -------------------------------------------------------------------------- */
+ /*                      *-------EDITAR PRODUCTO-------*                      */
+ /* -------------------------------------------------------------------------- */
+ export const editProduct = async (id, data) => {
+    try {
+        await updateDoc(doc(productsRef, id), data);
+
+        return {...data,id};
+
+    } catch (error) {
+        console.error('Error al editar producto:', error);
+        throw error;
+    }
+};
+
+ /* -------------------------------------------------------------------------- */
+ /*                      *-------BORRAR PRODUCTO-------*                      */
+ /* -------------------------------------------------------------------------- */
+
+ export const deleteProduct = async (id)=>{
+    try{
+        await deleteDoc(doc(productsRef,id))
+    } catch(error){
+        console.error('Error al borrar producto:',error);
+        throw error;
+    }
  }

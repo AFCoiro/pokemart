@@ -1,18 +1,25 @@
+import { Link } from "react-router-dom";
+import { CATEGORIES } from "../../../data/categories"  ;
+
 export const ProductFormUI = ({
+    title,
     product,
     errors,
     loading,
     onChange,
     onFileChange,
-    onSubmit 
+    onSubmit
     })=>{
+
+
     return <section>
 
         <form className="product-form" onSubmit={onSubmit}>
-            <h2>Agregar Nuevo Producto</h2>
+            <h2>{title}</h2>
             <div>
-                <label>Nombre:</label>
+                <label htmlFor="name">Nombre:</label>
                 <input 
+                 id="name"
                  type="text"
                  name="name"
                  value={product.name}
@@ -23,22 +30,30 @@ export const ProductFormUI = ({
             </div>
 
             <div>
-                <label>Categoria:</label>
-                <input 
-                 type="text"
+                <label htmlFor="category" >Categoria:</label>
+                <select
+                 id="category"
                  name="category"
-                 value={product.category}
+                 value={product.category} 
                  onChange={onChange}
-                 placeholder="Categoria del producto"
-                 />
+                 >
+                    <option value="">Seleccione una categoría</option>
+                    {Object.entries(CATEGORIES).map(([key, value]) => (
+                        <option key={key} value={key}>
+                            {value}
+                        </option>
+                    ))}
+                 </select>
                  {errors.category && <p className="errorText">{errors.category}</p>}
             </div>
 
             <div>
-                <label>Precio:</label>
+                <label htmlFor="cost">Precio:</label>
                 <input 
-                 type="text"
+                 id="cost"
+                 type="number"
                  name="cost"
+                 min="0"
                  value={product.cost}
                  onChange={onChange}
                  placeholder="Precio del producto"
@@ -48,8 +63,9 @@ export const ProductFormUI = ({
             </div>
 
             <div>
-                <label>Efecto/descripción:</label>
+                <label htmlFor="effect">Efecto/descripción:</label>
                 <textarea 
+                 id="effect"
                  name="effect"
                  value={product.effect}
                  onChange={onChange}
@@ -57,16 +73,21 @@ export const ProductFormUI = ({
                  />
                  {errors.effect && <p className="errorText">{errors.effect}</p>}
             </div>
-
             <div>
-                <label>Imagen:</label>
-                <input 
-                 type="file"
-                 name="img"
-                 accept='image/*'
-                 onChange={onFileChange}
-                 />
-                 {errors.img && <p className="errorText">{errors.img}</p>}
+                <label htmlFor="img">
+                    {product.image ? 'Cambiar imagen (opcional):' : 'Imagen:'}
+                </label>
+                <input
+                    id="img"
+                    type="file"
+                    name="img"
+                    accept="image/*"
+                    onChange={onFileChange}
+                />
+                {product.image && (
+                    <img src={product.image} alt="Imagen actual" className="admin-sprite" />
+                )}
+                {errors.img && <p className="errorText">{errors.img}</p>}
             </div>
 
             <button type="submit" disabled={loading}>
@@ -76,5 +97,6 @@ export const ProductFormUI = ({
         {errors.general && <p className="errorText">{errors.general}</p>}
 
         </form>
+        <Link to="/admin">Volver al panel de Administrador</Link>
     </section>
 }

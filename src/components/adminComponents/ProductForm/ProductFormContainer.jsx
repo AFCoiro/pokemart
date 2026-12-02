@@ -1,23 +1,25 @@
 import { useState } from "react"
-import { useNavigate } from "react-router-dom"
 import { ProductFormUI } from "./ProductFormUI"
 import {validateProduct} from '../../../utils/validateProduct'
 import { uploadImg } from '../../../services/uploadImg'
-import { createProduct } from '../../../services/productService'
-
+import { createProduct, editProduct } from '../../../services/productService'
 import './ProductFormContainer.css'
+import { ProductSuccess } from "../ProductSuccess"
 
-export const ProductFormContainer = ()=>{
-    const navigate = useNavigate()
+const EMPTY_PRODUCT = {
+    name:'',
+    category:'',
+    cost:'',
+    effect:''
+}
+
+export const ProductFormContainer = ({initialProduct:initialProd, onSaved})=>{
+    const [createdProduct, setCreatedProduct] = useState(null)
     const [loading,setLoading] = useState(false)
     const [errors,setErrors] = useState({})
     const [img, setImg] = useState(null)
-    const [product,setProduct] = useState({
-        name:'',
-        category:'',
-        cost:'',
-        effect:''
-    })
+    const [product,setProduct] = useState(initialProd ?? EMPTY_PRODUCT)
+
 
 const handleChange = (e)=>{
     const {name,value} = e.target;
@@ -36,25 +38,26 @@ const handlesubmit = async (e)=>{
     setLoading(true)
 
     const newErrors = validateProduct({...product,img})
+    if(initialProd?.image && !img) delete newErrors.img; 
     if (Object.keys(newErrors).length > 0) {
         setErrors(newErrors)
         setLoading(false);
         return;     
     }
     try {
-        const imgUrl = await uploadImg(img)
-        
-        const productData = {
-            ...product,
-            cost: Number(product.cost),
-            image: imgUrl
-        };
-        const newProduct= await createProduct(productData);
+        const imgUrl = img ? await uploadImg(img) : product.image
+        const campos = { ...product }
+        const data = { ...campos, cost: Number(campos.cost), image: imgUrl }
 
-        setProduct({ name:'', category:'', cost:'', effect:''})
-        setImg(null)
-
-        navigate(`/admin/products/success/${newProduct.id}/${newProduct.name}`,{replace: true})
+        if (initialProd) {
+            const updated = await editProduct(initialProd.id, data)
+            onSaved(updated)
+        } else {
+            const newProduct = await createProduct(data)
+            setProduct(EMPTY_PRODUCT)
+            setImg(null)
+            setCreatedProduct(newProduct)
+        }
 
     } catch (error) {
         setErrors({general: error.message});
@@ -65,13 +68,21 @@ const handlesubmit = async (e)=>{
 }
 
 return(
-    <ProductFormUI
-    product={product}
-    errors={errors}
-    loading={loading}
-    onChange={handleChange}
-    onFileChange={handleFileChange}
-    onSubmit={handlesubmit}
-    />
+    <>
+        <ProductFormUI
+            product={product}
+            errors={errors}
+            loading={loading}
+            onChange={handleChange}
+            onFileChange={handleFileChange}
+            onSubmit={handlesubmit}
+            title={initialProd ? 'Editar Producto' : 'Crear Producto'}
+        />
+
+        <ProductSuccess 
+            product={createdProduct} 
+            onClose={()=>setCreatedProduct(null)}
+        />
+    </>
 )
 }
