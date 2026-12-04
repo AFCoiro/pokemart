@@ -1,24 +1,52 @@
-.nav-list{
-    display: flex;
-    flex-direction:row;
+.nav-list {
     align-items: center;
-    justify-content: space-evenly;
     gap: 1rem;
-    li{
-        list-style: none;
-    }
-    a{
-        text-decoration: none;
-        color: white;
-    }
-    .cart-num{
-        border-radius: 0 4px 4px;
-        background-color: red;
-        color: white;
-        padding: 0 6px;
-        font-size: 20px;
-        position: absolute;
-        top: 44px;
-        right: 23px;
-    }
+}
+
+.nav-list .nav-link{
+    color: var(--color-text-alt);
+    text-decoration: none;
+    position: relative;
+    padding: 0.5rem;
+    font-size: 30px;
+}
+
+/* Elemento seleccionado */
+.nav-list .nav-link.active {
+    color: var(--color-accent);
+}
+
+/* Indicador debajo del elemento activo */
+.nav-list .nav-link.active::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    border-left: 7px solid transparent;
+    border-right: 7px solid transparent;
+    border-bottom: 7px solid var(--color-secondary);
+}
+
+.nav-list .nav-link:hover {
+    color: var(--color-accent);
+}
+
+/* Carrito */
+.cart-icon {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    padding-top: 1rem;
+}
+
+.cart-num {
+    position: absolute;
+    top: 10px;
+    right: -8px;
+    background-color: var(--color-secondary);
+    color: var(--color-text-alt);
+    border-radius: 12%;
+    padding: 0px 7px;
+    font-size: 17px;
 }

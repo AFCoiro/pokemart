@@ -1,6 +1,8 @@
-.ItemList-cont{
+.ItemList-cont {
     background-color: aliceblue;
     display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     margin: 30px;
+    width: auto;
+    box-sizing: border-box;
 }

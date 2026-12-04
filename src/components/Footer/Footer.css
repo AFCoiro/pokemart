@@ -1,5 +1,5 @@
 .footer{
-background-color: #375a3a;
+background-color: var(--color-secondary);
     width: 100%;
 }
 .footer-nav{

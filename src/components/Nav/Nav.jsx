@@ -1,48 +1,67 @@
 import "./Nav.css";
-import { Link } from "react-router-dom";
-import { ShoppingBag } from 'pixelarticons/react'
+import { NavLink } from "react-router-dom";
+import { Nav as BsNav } from "react-bootstrap";
+import { ShoppingBag } from "pixelarticons/react";
+
 import { useCart } from "../../context/CartContext";
 import { useAuth } from "../../context/AuthContext";
 import { CATEGORIES } from "../../data/categories";
-/*import { ShoppingCart,ShoppingBag } from 'pixelarticons/react'*/
 
-
-export const Nav = ()=>{
-    const {numOfItems} = useCart();
+export const Nav = () => {
+    const { numOfItems } = useCart();
     const totalItems = numOfItems();
-    const {user, logout,loading} = useAuth();
-    
-    if(loading) return null;
-    
-    return(
-            <nav>
-                <ul className="nav-list">
-                         {Object.entries(CATEGORIES ).map(([key, value]) => (
-                            <li key={key}>
-                                <Link to={`/category/${key}`} className="nav-list_link">{value}</Link>
-                            </li>
-                        ))} 
-                    {user ? (
-                        <>
-                        <li>
-                            <Link to="/admin"> - Dashboard</Link>
-                        </li>
-                        <li>
-                            <button onClick={logout}>Cerrar sesión</button>
-                        </li>
-                        </>
-                    ) :(
-                        <li>
-                            <Link to={"/cart"} className="nav-list_link" aria-label="Carrito de compras">
-                                <ShoppingBag/>
-                                {totalItems > 0 && <span className="cart-num">{totalItems}</span>}
-                            </Link>
-                        </li>
-                         )}
-                </ul>
-            </nav>
-    )
-}
-/* -------------------------------------------------------------------------- */
-/* que el selected sea una flechita abajo o algo tipo gameboy cuando esta en el item. quizas que el nav sean botones como el logo de la tienda                                      .                                     */
-/* -------------------------------------------------------------------------- */
+
+    const { user, logout, loading } = useAuth();
+
+    if (loading) return null;
+
+    return (
+        <BsNav className="nav-list">
+            {Object.entries(CATEGORIES).map(([key, value]) => (
+                <BsNav.Link
+                    key={key}
+                    as={NavLink}
+                    to={`/category/${key}`}
+                    className={({ isActive }) => isActive ? "active" : ""}
+                >
+                    {value}
+                </BsNav.Link>
+            ))}
+
+            {user ? (
+                <>
+                    <BsNav.Link
+                        as={NavLink}
+                        to="/admin"
+                        end
+                        className={({ isActive }) => isActive ? "active" : ""}
+                    >
+                        Dashboard
+                    </BsNav.Link>
+
+                    <BsNav.Link
+                        as="button"
+                        onClick={logout}
+                        className="logout-button"
+                        >
+                        Cerrar sesión
+                    </BsNav.Link>
+                </>
+            ) : (
+                <BsNav.Link
+                    as={NavLink}
+                    to="/cart"
+                    aria-label="Carrito de compras"
+                    className={({ isActive }) => isActive ? "active" : ""}
+                >
+                    <span className="cart-icon">
+                        <ShoppingBag width={32} height={32}/>
+                        {totalItems > 0 && (
+                            <span className="cart-num">{totalItems}</span>
+                        )}
+                    </span>
+                </BsNav.Link>
+            )}
+        </BsNav>
+    );
+};

@@ -1,0 +1,20 @@
+:root {
+    /* Colores principales */
+    --color-primary: #4175b5;
+    --color-secondary: #bd504a;
+    --color-accent: #f4ee97;
+    --color-success: #b3f4b8;
+    --color-background: #daded8;
+    --color-background-alt: #8c92ff;
+    --color-text: #545956;
+    --color-text-alt: #ffffff;
+    --color-ink: #51868f;
+    /* Colores de componentes */
+    --color-card: #daded8;
+    --color-border: #26354a;
+
+    /* Espaciados */
+    --spacing-sm: 8px;
+    --spacing-md: 16px;
+    --spacing-lg: 24px;
+}
