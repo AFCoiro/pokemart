@@ -1,3 +1,4 @@
+import "./Cart.css";
 import { Link } from "react-router-dom";
 import { useCart } from "../../context/CartContext";
 import {CartList} from './CartList'
@@ -8,17 +9,17 @@ export const CartView = ()=>{
 
     return (
     <section>
-        <h1>Carrito de Compras</h1>
+        <h1 className="cartView_title">Mis Compras</h1>
         {cart.length ?
-            (<>
-            <CartList />
+            (<article className="cartContainer">
+            <CartList  />
             <CartSummary />
-            </>
+            </article>
             ):(
-            <>
+            <article className="cartContainer">
             <p>Carrito vacio</p>
             <Link to={'/'}>Volver</Link>
-            </>)
+            </article>)
         }
     </section>
     );
